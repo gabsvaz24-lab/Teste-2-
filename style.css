@@ -1,0 +1,47 @@
+/* FPS V0.1 — estilos. Layout pensado para celular na horizontal. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font-family:system-ui,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+#hud{position:fixed;inset:0;display:none;pointer-events:none}
+body.playing #hud{display:block}
+#joyZone{position:absolute;left:0;top:0;bottom:0;width:45%;pointer-events:auto}
+#lookZone{position:absolute;right:0;top:0;bottom:0;width:55%;pointer-events:auto}
+#joyBase{position:fixed;display:none;width:110px;height:110px;margin:-55px 0 0 -55px;border:2px solid #fff6;border-radius:50%;background:#ffffff14}
+#joyKnob{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;background:#fff8;transform:translate(-50%,-50%)}
+
+#topLeft{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top))}
+#team{font-size:12px;font-weight:700;color:#6ab7ff;letter-spacing:1px}
+#hpBar{position:relative;width:150px;height:16px;margin-top:4px;background:#0008;border:1px solid #fff5;border-radius:8px;overflow:hidden}
+#hpFill{height:100%;width:100%;background:#3be06a;transition:width .15s}
+#hpText{position:absolute;inset:0;text-align:center;font-size:12px;line-height:16px;font-weight:700}
+#score{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:24px;font-weight:800;text-shadow:0 2px 4px #000}
+#topRight{position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
+.sq{width:42px;height:42px;font-size:18px;color:#fff;background:#0007;border:1px solid #fff5;border-radius:10px}
+
+#crosshair{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;
+  background:linear-gradient(#fff,#fff) center/2px 8px no-repeat,linear-gradient(#fff,#fff) center/8px 2px no-repeat;opacity:.9}
+#hitmark{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;opacity:0;
+  background:linear-gradient(45deg,transparent 45%,#fff 45%,#fff 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#fff 45%,#fff 55%,transparent 55%)}
+#hitmark.kill{filter:drop-shadow(0 0 2px red) sepia(1) saturate(8) hue-rotate(-30deg)}
+#hitmark.show{animation:fade .25s forwards}
+#dmg{position:absolute;inset:0;opacity:0;background:radial-gradient(transparent 45%,rgba(255,0,0,.6))}
+#dmg.show{animation:fade .35s forwards}
+@keyframes fade{from{opacity:1}to{opacity:0}}
+
+#ammo{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:22px;font-weight:800;text-shadow:0 2px 4px #000}
+#toast{position:absolute;left:50%;top:28%;transform:translateX(-50%);font-size:16px;font-weight:700;text-shadow:0 2px 4px #000;opacity:0;transition:opacity .2s}
+
+.round{position:absolute;border-radius:50%;border:2px solid #fff7;background:#0008;color:#fff;font-weight:800;pointer-events:auto}
+.round.big{width:92px;height:92px;right:calc(26px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));background:#d9382f99;font-size:15px}
+#btnReload{width:60px;height:60px;right:calc(130px + env(safe-area-inset-right));bottom:calc(36px + env(safe-area-inset-bottom))}
+#btnSprint{width:60px;height:60px;right:calc(40px + env(safe-area-inset-right));bottom:calc(130px + env(safe-area-inset-bottom));font-size:13px}
+#btnSprint.on{background:#2f7dd9bb}
+
+.overlay{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:rgba(5,10,20,.82)}
+.overlay.show{display:flex}
+.overlay h1{margin:0;font-size:34px;letter-spacing:3px}
+.overlay p{margin:0;opacity:.85}
+.overlay small{opacity:.6;max-width:320px}
+.btn{min-width:220px;padding:14px 22px;font-size:17px;font-weight:800;color:#fff;background:#2f9d4f;border:0;border-radius:12px}
+.btn.alt{background:#3a4658}
