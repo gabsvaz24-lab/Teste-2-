@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>FPS V0.1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<!-- HUD (visível só durante a partida) -->
+<div id="hud">
+  <div id="joyZone"></div>
+  <div id="lookZone"></div>
+  <div id="joyBase"><div id="joyKnob"></div></div>
+
+  <div id="topLeft">
+    <div id="team">EQUIPE A</div>
+    <div id="hpBar"><div id="hpFill"></div><span id="hpText">100</span></div>
+  </div>
+  <div id="score">0</div>
+  <div id="topRight">
+    <button id="btnPause" class="sq">⏸</button>
+    <button id="btnRestart" class="sq">⟲</button>
+  </div>
+
+  <div id="crosshair"></div>
+  <div id="hitmark"></div>
+  <div id="ammo">12 / 48</div>
+  <div id="toast"></div>
+
+  <button id="btnFire" class="round big">FOGO</button>
+  <button id="btnReload" class="round">R</button>
+  <button id="btnSprint" class="round">▲▲</button>
+  <div id="dmg"></div>
+</div>
+
+<!-- Telas -->
+<div id="menu" class="overlay show">
+  <h1>FPS V0.1</h1>
+  <p>Protótipo de treino · bairro fictício</p>
+  <button id="btnStart" class="btn">INICIAR PARTIDA</button>
+  <small>Esquerda: mover · Direita: olhar · Gire o celular para horizontal</small>
+</div>
+<div id="pause" class="overlay">
+  <h1>PAUSA</h1>
+  <button id="btnResume" class="btn">CONTINUAR</button>
+  <button id="btnMenu" class="btn alt">MENU</button>
+</div>
+<div id="over" class="overlay">
+  <h1>FIM DE JOGO</h1>
+  <p>Pontuação: <b id="finalScore">0</b></p>
+  <button id="btnAgain" class="btn">JOGAR DE NOVO</button>
+</div>
+
+<!-- Three.js via CDN (precisa de internet na 1ª carga; veja README para uso offline) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
